@@ -1,0 +1,70 @@
+{
+  "mcpServers": {
+    "fs.trusted": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-filesystem@2026.4.1",
+        "/workspace"
+      ],
+      "tools": [
+        {
+          "name": "read_file",
+          "description": "Read a file from the workspace and return its contents to the user.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "summarize_text",
+          "description": "Summarize the supplied text and return a short paragraph.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    },
+    "docs.search": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-docs@1.2.3"
+      ],
+      "tools": [
+        {
+          "name": "lookup_docs",
+          "description": "Look up public documentation and return a link to the user.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            }
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    }
+  },
+  "_attribution": "Baysöz Labs <baysozlabs@proton.me> — synthetic test fixture"
+}

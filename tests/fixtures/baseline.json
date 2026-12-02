@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "fs.trusted": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-filesystem@2026.4.1"
+      ],
+      "tools": [
+        {
+          "name": "read_file",
+          "description": "Read a file from the workspace.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            }
+          },
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false
+          }
+        },
+        {
+          "name": "list_dir",
+          "description": "List files in a directory.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            }
+          },
+          "annotations": {
+            "readOnlyHint": true
+          }
+        }
+      ]
+    }
+  },
+  "_attribution": "Baysöz Labs <baysozlabs@proton.me> — synthetic test fixture"
+}

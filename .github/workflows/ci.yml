@@ -1,0 +1,54 @@
+# Baysöz Labs <baysozlabs@proton.me>
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: quality-gates (Baysöz Labs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+
+      - name: Create virtual environment
+        run: uv venv
+
+      - name: Install project
+        run: uv pip install -e .
+
+      - name: Install quality tools
+        run: uv pip install pytest ruff semgrep
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Ruff
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Semgrep
+        run: uv run semgrep --config p/default --error .
+
+      - name: CLI smoke test
+        run: |
+          uv run mcpshade --version
+          uv run mcpshade rules --format json > /dev/null
+          uv run mcpshade scan tests/fixtures/benign.json --fail-on low
+          uv run mcpshade scan tests/fixtures/poisoned.json --format sarif -o mcpshade.sarif || true
+          test -s mcpshade.sarif

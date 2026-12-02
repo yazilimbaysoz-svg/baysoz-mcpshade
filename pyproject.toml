@@ -1,0 +1,65 @@
+# Baysöz Labs <baysozlabs@proton.me>
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-mcpshade"
+version = "2.0.0"
+description = "Offline MCP tool-poisoning, cross-server shadowing and rug-pull oracle with deterministic SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+requires-python = ">=3.13"
+keywords = [
+  "appsec",
+  "red-team",
+  "mcp",
+  "model-context-protocol",
+  "tool-poisoning",
+  "supply-chain",
+  "sarif",
+  "security",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["click>=8.1,<9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.9", "semgrep>=1.90"]
+
+[project.scripts]
+mcpshade = "baysoz_mcpshade.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-mcpshade"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-mcpshade/issues"
+Security = "https://github.com/yazilimbaysoz-svg/baysoz-mcpshade/blob/main/SECURITY.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_mcpshade"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B", "I", "UP"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
