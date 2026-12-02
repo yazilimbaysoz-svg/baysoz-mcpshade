@@ -16,6 +16,7 @@ venv/
 htmlcov/
 
 # Tooling
+uv.lock
 .semgrep/
 *.sarif
 mcpshade-report.*
